@@ -1,0 +1,22 @@
+{
+  "name": "ua-suburban-rail",
+  "displayName": "Ukraine by Suburban Train",
+  "version": "1.0.0",
+  "description": "Plan trips across Ukraine by suburban (приміські) train: routes with transfers, station and train timetables, nearest stations.",
+  "author": {
+    "name": "Myroslav Holyak",
+    "url": "https://github.com/vbhjckfd"
+  },
+  "homepage": "https://rails.lad.lviv.ua/ai/",
+  "repository": "https://github.com/vbhjckfd/ua-suburban-rail-plugin",
+  "license": "MIT",
+  "keywords": [
+    "ukraine",
+    "trains",
+    "railway",
+    "timetable",
+    "route-planner",
+    "travel"
+  ],
+  "privacyPolicyUrl": "https://rails.lad.lviv.ua/privacy/"
+}

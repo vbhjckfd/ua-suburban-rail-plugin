@@ -1,0 +1,15 @@
+{
+  "name": "ua-suburban-rail",
+  "owner": {
+    "name": "Myroslav Holyak",
+    "url": "https://github.com/vbhjckfd"
+  },
+  "description": "Plan trips across Ukraine by suburban (приміські) train: routes with transfers, station and train timetables, nearest stations.",
+  "plugins": [
+    {
+      "name": "ua-suburban-rail",
+      "source": "./plugin",
+      "description": "Plan trips across Ukraine by suburban (приміські) train: routes with transfers, station and train timetables, nearest stations."
+    }
+  ]
+}

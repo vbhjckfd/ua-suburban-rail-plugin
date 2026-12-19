@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ua-suburban-rail": {
+      "type": "http",
+      "url": "https://rails.lad.lviv.ua/mcp"
+    }
+  }
+}

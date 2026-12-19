@@ -1,0 +1,101 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ua-suburban-rail",
+  "version": "1.0.0",
+  "description": "Plan trips across Ukraine by suburban (приміські) train: routes with transfers, station and train timetables, nearest stations.",
+  "author": {
+    "name": "Myroslav Holyak",
+    "url": "https://github.com/vbhjckfd"
+  },
+  "homepage": "https://rails.lad.lviv.ua/ai/",
+  "repository": "https://github.com/vbhjckfd/ua-suburban-rail-plugin",
+  "license": "MIT",
+  "keywords": [
+    "ukraine",
+    "trains",
+    "railway",
+    "timetable",
+    "route-planner",
+    "travel"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Ukraine by Suburban Train",
+        "shortDescription": "Ukrainian suburban train times",
+        "longDescription": "Plan trips across Ukraine using only suburban (приміські) trains. Get the fastest route between two stations or cities with transfers, waiting times, running days and approximate fares, see every train at a station on a given date, look up all stops of a train by its number, or find the stations nearest to a point. Station names work in Ukrainian and Latin letters.\n\nThis is an independent project, not an official railway service. It shows scheduled times, not live delays, and sells no tickets.",
+        "developerName": "Myroslav Holyak",
+        "category": "Travel",
+        "capabilities": [
+          "Read"
+        ],
+        "websiteURL": "https://rails.lad.lviv.ua/",
+        "supportURL": "https://github.com/vbhjckfd/ua-suburban-rail-plugin/issues",
+        "privacyPolicyURL": "https://rails.lad.lviv.ua/privacy/",
+        "termsOfServiceURL": "https://rails.lad.lviv.ua/terms/",
+        "defaultPrompt": [
+          "How do I get from Kyiv to Lviv by suburban trains only?",
+          "Show all suburban trains from Fastiv-1 tomorrow.",
+          "Which suburban train stations are closest to the centre of Odesa?"
+        ],
+        "brandColor": "#1A6FC9",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Route between two cities",
+              "prompt": "How do I get from Kyiv to Lviv using only suburban trains?",
+              "tools_triggered": "plan_route",
+              "expected_behavior": "Gives the fastest suburban-only journey with each train, boarding and alighting stations, times, transfer waits, an approximate fare and a link to the route map."
+            },
+            {
+              "description": "Find stations by name",
+              "prompt": "Which suburban train stations in Ukraine have \"Irpin\" in their name?",
+              "tools_triggered": "search_stations",
+              "expected_behavior": "Lists the matching stations with links to their timetable pages."
+            },
+            {
+              "description": "Stations near a place",
+              "prompt": "Which suburban train stations are closest to 49.84, 24.03?",
+              "tools_triggered": "nearest_stations",
+              "expected_behavior": "Lists stations in Lviv sorted by straight-line distance in km."
+            },
+            {
+              "description": "Station timetable",
+              "prompt": "Show all suburban trains from Fastiv-1 tomorrow.",
+              "tools_triggered": "station_timetable",
+              "expected_behavior": "Lists tomorrow's trains at Фастів-1 by time, with train numbers, routes and running days."
+            },
+            {
+              "description": "One train, every stop",
+              "prompt": "Where does Ukrainian suburban train 6001 stop, and when?",
+              "tools_triggered": "train_timetable",
+              "expected_behavior": "Lists every stop with times. If several current trains share the number, shows each of them separately."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Ticket purchase",
+              "prompt": "Buy me a ticket for the 08:00 suburban train from Kyiv to Fastiv."
+            },
+            {
+              "description": "Another country",
+              "prompt": "Plan a train trip from Paris to Lyon."
+            },
+            {
+              "description": "Live delays",
+              "prompt": "Is train 6001 running late right now?"
+            }
+          ]
+        },
+        "commerce": false
+      },
+      "publication": {
+        "release_notes": "First release: route planning, station search, and station and train timetables."
+      }
+    }
+  }
+}
