@@ -5,7 +5,7 @@ The plugin connects it to the public MCP server of
 [rails.lad.lviv.ua](https://rails.lad.lviv.ua/), which is read-only and needs no
 account or key.
 
-![Plugin icon](assets/icon.png)
+![Plugin icon](.claude-plugin/icon.png)
 
 ## Install in Claude Code
 
